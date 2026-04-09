@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Font imports */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
+
+/* Base styles */
+* {
+  @apply transition-colors duration-200;
+}
+
+html, body {
+  @apply bg-dark-950 text-gray-100;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-700 rounded-full hover:bg-gray-600;
+}
+
+/* Glassmorphism component */
+.glass {
+  @apply backdrop-blur-2xl bg-white/[0.03] border border-white/[0.06] rounded-premium;
+}
+
+.glass-sm {
+  @apply backdrop-blur-xl bg-white/[0.02] border border-white/[0.04] rounded-lg;
+}
+
+.glass-lg {
+  @apply backdrop-blur-2xl bg-white/[0.04] border border-white/[0.08] rounded-large;
+}
+
+/* Glow effects */
+.glow-cyan {
+  @apply shadow-glow;
+}
+
+.glow-cyan-hover:hover {
+  @apply shadow-glow;
+}
+
+.glow-indigo {
+  @apply shadow-glow-indigo;
+}
+
+.glow-pulse {
+  @apply animate-pulse-glow;
+}
+
+/* Text utilities */
+.text-gradient {
+  @apply bg-gradient-to-r from-cyan-400 to-indigo-600 bg-clip-text text-transparent;
+}
+
+.text-muted {
+  @apply text-gray-400;
+}
+
+.text-subtle {
+  @apply text-gray-500;
+}
+
+/* Button utilities */
+.btn-primary {
+  @apply px-6 py-3 bg-cyan-400 text-dark-950 font-semibold rounded-premium
+         hover:bg-cyan-500 active:scale-95 transition-all duration-200
+         shadow-glow hover:shadow-glow disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 bg-indigo-600 text-white font-semibold rounded-premium
+         hover:bg-indigo-700 active:scale-95 transition-all duration-200
+         shadow-glow-indigo disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-ghost {
+  @apply px-6 py-3 text-gray-100 font-semibold rounded-premium
+         hover:bg-white/[0.05] active:scale-95 transition-all duration-200
+         disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-sm {
+  @apply px-4 py-2 text-sm;
+}
+
+/* Card utilities */
+.card {
+  @apply glass p-6;
+}
+
+.card-sm {
+  @apply glass-sm p-4;
+}
+
+.card-interactive {
+  @apply card hover:scale-102 hover:shadow-glow cursor-pointer;
+}
+
+/* Badge utilities */
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium
+         bg-white/[0.05] text-gray-200 border border-white/[0.1];
+}
+
+.badge-success {
+  @apply bg-green-500/10 text-green-400 border border-green-500/20;
+}
+
+.badge-warning {
+  @apply bg-yellow-500/10 text-yellow-400 border border-yellow-500/20;
+}
+
+.badge-error {
+  @apply bg-red-500/10 text-red-400 border border-red-500/20;
+}
+
+/* Input utilities */
+.input-field {
+  @apply w-full px-4 py-3 bg-white/[0.03] border border-white/[0.06]
+         rounded-lg text-gray-100 placeholder-gray-500
+         focus:outline-none focus:border-cyan-400 focus:bg-white/[0.05]
+         transition-all duration-200;
+}
+
+.input-field::placeholder {
+  @apply text-gray-600;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Container queries */
+@supports (container-type: inline-size) {
+  .container-sm {
+    @apply bg-dark-900 rounded-premium p-4;
+    container-type: inline-size;
+  }
+}
+
+/* Utility classes */
+.truncate-2 {
+  @apply line-clamp-2;
+}
+
+.truncate-3 {
+  @apply line-clamp-3;
+}
+
+.blur-bg {
+  @apply bg-gradient-to-br from-cyan-400/5 via-transparent to-indigo-600/5;
+}
+
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' seed='2' /%3E%3C/filter%3E");
+  opacity: 0.03;
+}
+
+/* Accessibility */
+.sr-only {
+  @apply absolute w-1 h-1 p-0 -m-1 overflow-hidden clip-[rect(0,0,0,0)]
+         border-0 whitespace-nowrap;
+}
+
+/* Focus styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-0 focus:ring-offset-dark-950;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    @apply hidden;
+  }
+}
